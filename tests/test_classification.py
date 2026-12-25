@@ -139,6 +139,19 @@ def test_nan_pairs_are_dropped_before_scoring() -> None:
     assert metrics.n == 2
 
 
+@pytest.mark.parametrize("cutoff", [np.nan, np.inf, -np.inf])
+def test_nonfinite_cutoff_is_rejected(cutoff: float) -> None:
+    with pytest.raises(ValueError, match="finite"):
+        threshold_metrics(np.ones(2), np.ones(2), cutoff)
+    with pytest.raises(ValueError, match="finite"):
+        threshold_metrics(np.array([]), np.array([]), cutoff)
+
+
+def test_nonfinite_per_patient_cutoff_is_rejected() -> None:
+    with pytest.raises(ValueError, match="finite"):
+        threshold_metrics(np.ones(2), np.ones(2), np.array([12.0, np.nan]))
+
+
 def test_shapes_must_agree() -> None:
     with pytest.raises(ValueError):
         threshold_metrics(np.ones(3), np.ones(4), 12.0)

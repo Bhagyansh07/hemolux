@@ -183,6 +183,9 @@ def threshold_metrics(
         # rule becomes a one-line footnote nobody reads.
         recorded = None
 
+    if not np.all(np.isfinite(np.asarray(threshold, dtype=np.float64))):
+        raise ValueError("threshold must contain only finite values")
+
     ok = np.isfinite(a_all) & np.isfinite(b_all)
     a, b, cut = a_all[ok], b_all[ok], cut_all[ok]
 
